@@ -9,3 +9,16 @@ $env:USERPROFILE; $env:HOME
 
 
 Rename-Item "$env:USERPROFILE\.copilot\settings.json" settings.json.bak
+
+
+Baseline A : 
+$p = "$env:USERPROFILE\.copilot\settings.json"
+Copy-Item $p "$p.bak"
+Select-String -Path $p -Pattern 'Users\\\\\.(aws|azure|config|kube|ssh)'
+notepad $p
+
+Baseline B
+
+Get-ChildItem "$env:USERPROFILE\.copilot" -File | Select-String -Pattern 'Users\\\\\.aws' 
+Get-ChildItem C:\src\test-Kiruthika -Recurse -Force -Include *.json -ErrorAction SilentlyContinue | Select-String -Pattern 'Users\\\\\.aws'
+reg query HKLM\SOFTWARE\Policies\GitHubCopilot /s
