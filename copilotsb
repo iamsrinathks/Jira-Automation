@@ -22,3 +22,11 @@ Baseline B
 Get-ChildItem "$env:USERPROFILE\.copilot" -File | Select-String -Pattern 'Users\\\\\.aws' 
 Get-ChildItem C:\src\test-Kiruthika -Recurse -Force -Include *.json -ErrorAction SilentlyContinue | Select-String -Pattern 'Users\\\\\.aws'
 reg query HKLM\SOFTWARE\Policies\GitHubCopilot /s
+
+----
+
+$p = "$env:USERPROFILE\.copilot\settings.json"
+$keep = Get-Content $p | Where-Object { $_ -notmatch 'Users\\\\\.(aws|azure|config|kube|ssh)' }
+[IO.File]::WriteAllLines($p, $keep, (New-Object Text.UTF8Encoding($false)))
+Get-Content $p -Raw | ConvertFrom-Json | Out-Null; "JSON valid"
+Select-String -Path $p -Pattern 'Users\\\\\.'
