@@ -1,3 +1,11 @@
 copilot --version
 code --version
 $v = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'; "$($v.DisplayVersion) build $($v.CurrentBuild).$($v.UBR)"
+
+
+Select-String -Path "$env:USERPROFILE\.copilot\settings.json" -Pattern '\.aws'
+reg query HKLM\SOFTWARE\Policies\GitHubCopilot
+$env:USERPROFILE; $env:HOME
+
+
+Rename-Item "$env:USERPROFILE\.copilot\settings.json" settings.json.bak
